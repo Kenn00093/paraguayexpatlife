@@ -56,7 +56,7 @@ HUBS = {
 }
 
 ABOUT = """
-<p>Paraguay Expat Life is a practical guide for people moving to or living in Paraguay, published by NGM Holdings Inc. Our sister site <a href="https://panamaexpatlife.com/" rel="noopener" target="_blank">Panama Expat Life</a> covers Panama.</p>
+<p>Paraguay Expat Life is a practical guide for people moving to or living in Paraguay, published by <a href="https://nortongm.com/" rel="noopener">NGM Holdings Inc</a>. Our sister site <a href="https://panamaexpatlife.com/" rel="noopener" target="_blank">Panama Expat Life</a> covers Panama.</p>
 <h2 id="standards">How we keep it accurate</h2>
 <ul>
   <li>Residency rules come from Paraguay's migration authority (DNM), the government news agency and the laws and resolutions themselves, and each page lists its sources.</li>
