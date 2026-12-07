@@ -9,8 +9,31 @@ as existing. Every rule, fee and price comes from a source listed on the page, c
 date shown. tracking.py adds per-page sub-IDs (pyel-<page>) at build time.
 """
 
+from urllib.parse import quote
+
 AFF = 'rel="sponsored nofollow noopener" target="_blank"'
 CHECKED = "2026-11-29"
+
+# Travelpayouts (project Paraguayexpatlife, trs 613350). Brand: (campaign_id, p).
+# tracking.py sets each link's sub_id to pyel-<page>-<brand> at build time.
+TP_TRS = 613350
+TP = {"airalo": (541, 8310), "saily": (629, 8979), "yesim": (224, 5998), "welcomepickups": (627, 8919),
+      "gettransfer": (147, 4439), "qeeq": (172, 4845), "economybookings": (10, 2018), "aviasales": (100, 4114),
+      "kiwi": (111, 4136)}
+
+
+def tp(brand, url, label):
+    c, p = TP[brand]
+    return (f'<a href="https://tp.media/r?campaign_id={c}&marker=796656&p={p}&trs={TP_TRS}'
+            f'&u={quote(url, safe="")}" {AFF}>{label}</a>')
+
+
+FLIGHTS = (f'<p class="book">{tp("aviasales", "https://www.aviasales.com/", "Search flights to Asunción on Aviasales")} &middot; '
+           f'{tp("kiwi", "https://www.kiwi.com/en/", "on Kiwi.com")}</p>')
+ESIM = (f'<p class="book">{tp("airalo", "https://www.airalo.com/paraguay-esim", "Paraguay eSIMs on Airalo")} &middot; '
+        f'{tp("saily", "https://saily.com/esim-paraguay/", "on Saily")} &middot; {tp("yesim", "https://yesim.app/", "on Yesim")}</p>')
+TRANSFER = (f'<p class="book">{tp("welcomepickups", "https://www.welcomepickups.com/asuncion/airport-taxi/", "Asunción airport transfers on Welcome Pickups")} &middot; '
+            f'{tp("gettransfer", "https://gettransfer.com/", "on GetTransfer")}</p>')
 
 WISE = f'<a href="https://wise.prf.hn/click/camref:1011l6uLWU" {AFF}>Wise</a>'
 SAFETYWING = f'<a href="https://safetywing.com/nomad-insurance?referenceID=26645558&utm_source=26645558&utm_medium=Ambassador" {AFF}>SafetyWing</a>'
@@ -18,6 +41,8 @@ ICI = f'<a href="https://www.internationalinsurance.com/quote/global-health-plan
 PREPLY = f'<a href="https://preply.sjv.io/c/8337838/1987575/24422" {AFF}>Preply</a>'
 ITALKI = f'<a href="https://www.italki.com/affshare?ref=af34599678" {AFF}>italki</a>'
 CARS = f'<a href="https://www.discovercars.com/?a_aid=panamaexpatlife" {AFF}>Discover Cars</a>'
+CARS_BOX = (f'<p class="book"><a href="https://www.discovercars.com/?a_aid=panamaexpatlife" {AFF}>Compare car rental on Discover Cars</a> &middot; '
+            f'{tp("qeeq", "https://www.qeeq.com/", "on QEEQ")} &middot; {tp("economybookings", "https://www.economybookings.com/", "on EconomyBookings")}</p>')
 MAIL = f'<a href="https://travelingmailbox.com/?ref=3957" {AFF}>Traveling Mailbox</a>'
 
 SRC_DNM_TEMP = ("Agencia IP (government news agency): Migraciones details temporary residency requirements, 4 May 2026", "https://www.ip.gov.py/ip/2026/05/04/the-paraguayan-migration-authority-details-requirements-and-procedures-for-temporary-residency/")
@@ -51,6 +76,12 @@ SRC_ENC2 = ("Expat Exchange: places to see on a look-see trip to Paraguay", "htt
 SRC_FLIGHTS = ("FlightConnections: non-stop flights from Asunción (ASU)", "https://www.FlightConnections.com/flights-from-asunci%C3%B3n-asu")
 SRC_COPA = ("Copa Airlines: flights to Asunción", "https://www.copaair.com/en-us/flights-to-asuncion")
 SRC_GOL = ("ch-aviation: GOL to launch Asunción to Miami", "https://www.ch-aviation.com/news/163870")
+SRC_WP_ASU = ("Welcome Pickups: Asunción Airport taxi fares", "https://www.welcomepickups.com/asuncion/airport-taxi/")
+SRC_ASU_GUIDE = ("Secret Flying: Asunción airport guide", "https://www.secretflying.com/?p=695608")
+SRC_ASU_NIGHT = ("Airport Transfer Portal: late-night arrivals at Asunción (July 2026)", "https://www.airporttransferportal.com/ar/airport-guides/asu/late-night")
+SRC_SIM_ROAFLY = ("Roafly: Paraguay SIM cards (prices checked 11 Sept 2026)", "https://www.roafly.com/blog/paraguay-sim-card")
+SRC_SIM_TTT = ("Traveltomtom: buying a SIM card in Paraguay", "https://www.traveltomtom.net/destinations/south-america/paraguay/sim-card-paraguay")
+SRC_5G = ("Saily: SIM cards in Paraguay and the 5G roll-out (Spanish)", "https://saily.com/es-419/blog/tarjeta-sim-paraguay/")
 SRC_EMERGENCY = ("EntryBrief: Paraguay entry requirements for US passport holders", "https://www.entrybrief.com/us-passport/py/")
 
 PAGES = [
@@ -74,7 +105,7 @@ PAGES = [
 <p>Order the documents Paraguay's migration authority (DNM) asks for and have them apostilled: your birth certificate, a criminal record certificate from your country of origin or residence (for US citizens, the FBI Identity History Summary), and your marriage or divorce certificate if you are applying with a spouse. Foreign documents must then be translated into Spanish by a public translator registered in Paraguay. See <a href="/residency/temporary-residency/">temporary residency</a> for the full list.</p>
 <p>If you will keep a home address for banks and mail, a mail-scanning service such as {MAIL} gives you a US address and scans your post.</p>
 <h2 id="arrive">2. Arrive and get settled</h2>
-<p>Citizens of the US, Canada, Australia and New Zealand currently enter without a visa for up to 90 days under a waiver that runs until 13 August 2027; UK and most EU citizens are also visa-free for 90 days. See <a href="/start-here/entry-requirements/">entry requirements</a>. Keep the entry stamp or entry record, because the residency application asks for proof of entry.</p>
+<p>Citizens of the US, Canada, Australia and New Zealand currently enter without a visa for up to 90 days under a waiver that runs until 13 August 2027; UK and most EU citizens are also visa-free for 90 days. See <a href="/start-here/entry-requirements/">entry requirements</a>. Keep the entry stamp or entry record, because the residency application asks for proof of entry. For flights, the airport and getting a local SIM, see <a href="/start-here/arriving-in-paraguay/">arriving in Paraguay</a>.</p>
 <p>Until you have local cover, travel medical insurance such as {SAFETYWING} covers you on a scouting trip and the first months.</p>
 <p>Expect several long-haul flights in your first year? An annual <a href="https://airhelp.tpx.lu/Vkv6omGd" rel="sponsored nofollow noopener" target="_blank">AirHelp+ or TravelPass membership</a> pays set amounts for covered flight disruptions and lowers or removes AirHelp's fee on airline compensation claims. Most plans don't include medical cover, so keep your travel medical insurance too.</p>
 <h2 id="residency">3. Apply for temporary residency</h2>
@@ -93,7 +124,7 @@ PAGES = [
     ("Can I open a Paraguayan bank account as a tourist?", "Rarely. Most banks require a cédula, which you can only get after residency is granted."),
 ],
 "sources": [SRC_DNM_TEMP, SRC_APOSTILLE, SRC_VISA, SRC_BANK, SRC_CEDULA_GUIDE],
-"related": ["/residency/temporary-residency/", "/start-here/entry-requirements/", "/cost-of-living/cost-of-living-in-paraguay/", "/where-to-live/best-places-to-live/"],
+"related": ["/residency/temporary-residency/", "/start-here/arriving-in-paraguay/", "/cost-of-living/cost-of-living-in-paraguay/", "/where-to-live/best-places-to-live/"],
 },
 {
 "path": "/start-here/entry-requirements/",
@@ -115,7 +146,7 @@ PAGES = [
 <h2 id="others">UK, EU and Mercosur</h2>
 <p>UK and most EU citizens are visa-free for up to 90 days. Citizens of Mercosur countries can enter with their national identity card.</p>
 <h2 id="documents">What to carry</h2>
-<p>Bring a passport valid for at least six months and proof of onward or return travel. Make sure your entry is recorded: the stamp or entry record is one of the documents you need if you later apply for residency.</p>
+<p>Bring a passport valid for at least six months and proof of onward or return travel. See <a href="/start-here/arriving-in-paraguay/#flights">flights to Asunción</a>. Make sure your entry is recorded: the stamp or entry record is one of the documents you need if you later apply for residency.</p>
 <h2 id="staying">Staying longer</h2>
 <p>To live in Paraguay, apply for <a href="/residency/temporary-residency/">temporary residency</a> from inside the country before your 90 days run out.</p>
 """,
@@ -124,7 +155,45 @@ PAGES = [
     ("Do Canadians need a visa for Paraguay?", "No. Canadians are covered by the same waiver as US citizens, for up to 90 days."),
 ],
 "sources": [SRC_VISA, SRC_VISA_US, SRC_EMERGENCY],
-"related": ["/start-here/moving-to-paraguay/", "/residency/temporary-residency/"],
+"related": ["/start-here/moving-to-paraguay/", "/start-here/arriving-in-paraguay/", "/residency/temporary-residency/"],
+},
+{
+"path": "/start-here/arriving-in-paraguay/",
+"title": "Arriving in Paraguay: Flights to Asunción, Airport Transfers and a SIM Card",
+"h1": "Arriving in Paraguay: flights, the airport and your phone",
+"kicker": "Start here",
+"description": "Your first days in Paraguay: flights into Asunción's Silvio Pettirossi airport, taxis, Uber, Bolt and buses into the city, and getting a Tigo, Personal or Claro SIM or an eSIM.",
+"lead": "Almost everyone moving to Paraguay arrives at Silvio Pettirossi International Airport (ASU) in Luque, about 15 km from central Asunción. A taxi or ride-hailing car takes around 20 to 30 minutes to the centre. For your phone, Paraguay's three mobile networks are Tigo, Personal and Claro, and you need your passport to register a local SIM.",
+"checked": "2026-12-07",
+"facts": [
+    ("Airport", "Silvio Pettirossi (ASU), Luque"),
+    ("To the centre", "About 15 km; 20 to 30 min by car"),
+    ("Mobile networks", "Tigo, Personal, Claro"),
+    ("Local SIM", "Passport needed to register"),
+],
+"body": """
+<h2 id="flights">Flights to Asunción</h2>
+<p>There are few long-haul non-stops, so most people connect. Copa flies non-stop to Panama City, the usual connection from North America; LATAM flies to São Paulo, Santiago and Lima, Gol to São Paulo and Rio, Avianca to Bogotá, and Air Europa to Madrid. Gol announced four weekly non-stop flights to Miami from June 2026. If you are entering on a one-way ticket, check what your airline asks for: Paraguay can ask for proof of onward or return travel (see <a href="/start-here/entry-requirements/">entry requirements</a>).</p>
+{FLIGHTS}
+<h2 id="airport">From the airport into Asunción</h2>
+<p>Airport taxis wait outside arrivals and charge set fares to the centre. When we checked, Welcome Pickups listed the taxi fare as about ₲103,000 by day and ₲135,000 at night and on Sundays, paid to the driver in cash in guaraníes; other guides quote more, so agree the price before you get in. Uber and Bolt both operate in Asunción, with a pick-up area outside arrivals, but cars are harder to find late at night. The cheapest option is city bus 30-A "Aeropuerto", which takes around 50 minutes and does not run late.</p>
+<p>Landing late, with family or with a lot of luggage? A pre-booked transfer has a driver waiting with your name and a fixed price.</p>
+{TRANSFER}
+<h2 id="sim">A SIM card or an eSIM</h2>
+<p>Paraguay's three mobile networks are Tigo, Personal and Claro. Tigo is widely recommended for coverage outside the cities. To buy a prepaid SIM you show your passport, and the shop registers the number in your name; operator stores in Asunción can do this, and it is worth asking staff to confirm the starter pack and data bundle before you pay. 5G is arriving: spectrum went to Claro and Nubicom in August 2025, and to Tigo and Personal in August 2026.</p>
+<p>A travel eSIM is the easy option for the first days, before you get to a store: you install it before you fly and it connects when you land. Your phone needs to be unlocked and support eSIM. Once you have a local number, you will want it for banks, delivery apps and WhatsApp with landlords.</p>
+{ESIM}
+<h2 id="car">Renting a car</h2>
+<p>You don't need a car in Asunción, where ride-hailing is cheap, but one helps on a scouting trip to <a href="/where-to-live/encarnacion/">Encarnación</a> or San Bernardino. Rental desks are at the airport.</p>
+{CARS_BOX}
+""",
+"faq": [
+    ("How far is Asunción airport from the city centre?", "About 15 km. A taxi or Uber takes around 20 to 30 minutes, longer at rush hour."),
+    ("Do Uber and Bolt work in Asunción?", "Yes. Both operate, including from the airport, though cars can be scarce late at night."),
+    ("Can foreigners buy a SIM card in Paraguay?", "Yes. Tigo, Personal and Claro sell prepaid SIMs; you show your passport and the number is registered in your name."),
+],
+"sources": [SRC_FLIGHTS, SRC_COPA, SRC_GOL, SRC_WP_ASU, SRC_ASU_GUIDE, SRC_ASU_NIGHT, SRC_SIM_ROAFLY, SRC_SIM_TTT, SRC_5G],
+"related": ["/start-here/moving-to-paraguay/", "/start-here/entry-requirements/", "/where-to-live/asuncion/"],
 },
 # ------------------------------------------------------------------ RESIDENCY
 {
@@ -393,9 +462,11 @@ PAGES = [
 <h2 id="renting">Renting</h2>
 <p>Listings are on Paraguayan property portals and in local Facebook groups. Rents are often quoted in US dollars. A furnished short let for your first months gives you time to learn the city before signing a longer lease. See <a href="/cost-of-living/cost-of-living-in-paraguay/">cost of living</a>.</p>
 <h2 id="flights">Flights</h2>
-<p>Silvio Pettirossi International Airport is in Luque, about 10 km from the centre. Copa flies non-stop to Panama City (for North America connections), LATAM to São Paulo, Santiago and Lima, Gol to São Paulo and Rio, Avianca to Bogotá, and Air Europa to Madrid. Gol announced four weekly non-stop flights to Miami from June 2026.</p>
+<p>Silvio Pettirossi International Airport is in Luque, about 10 km from the centre. Copa flies non-stop to Panama City (for North America connections), LATAM to São Paulo, Santiago and Lima, Gol to São Paulo and Rio, Avianca to Bogotá, and Air Europa to Madrid. Gol announced four weekly non-stop flights to Miami from June 2026. For getting into the city from the airport, see <a href="/start-here/arriving-in-paraguay/#airport">arriving in Paraguay</a>.</p>
+{FLIGHTS}
 <h2 id="getting-around">Getting around</h2>
-<p>Ride-hailing apps are widely used. Buses are cheap but slow and hot in summer, and electric buses are being introduced. If you want a car for weekends, compare rental prices on {CARS} first.</p>
+<p>Ride-hailing apps are widely used. Buses are cheap but slow and hot in summer, and electric buses are being introduced. If you want a car for weekends, compare rental prices first.</p>
+{CARS_BOX}
 <h2 id="climate">Climate</h2>
 <p>Summers (December to February) are long and hot; good air conditioning is not a luxury.</p>
 """,
@@ -428,7 +499,8 @@ PAGES = [
 <h2 id="cons">Trade-offs</h2>
 <p>Specialist health care, most government offices and the international airport are in Asunción, several hours away by road. Plan for trips to the capital, and check what your health insurance covers locally. See <a href="/healthcare/health-insurance/">health insurance</a>.</p>
 <h2 id="nearby">Nearby</h2>
-<p>The Jesuit mission ruins of Trinidad and Jesús de Tavarangüé, a UNESCO World Heritage Site, are a short drive away, and the bridge to Posadas makes weekends in Argentina easy.</p>
+<p>The Jesuit mission ruins of Trinidad and Jesús de Tavarangüé, a UNESCO World Heritage Site, are a short drive away, and the bridge to Posadas makes weekends in Argentina easy. Coming from Asunción to look around, a hire car makes it easy to see the missions on the same trip.</p>
+{CARS_BOX}
 """,
 "faq": [
     ("Is Encarnación cheaper than Asunción?", "Generally yes, especially for rent and services."),
@@ -442,6 +514,7 @@ PAGES = [
 for _p in PAGES:
     b = _p["body"]
     for k, v in {"{AFF}": AFF, "{WISE}": WISE, "{SAFETYWING}": SAFETYWING, "{ICI}": ICI, "{PREPLY}": PREPLY,
-                 "{ITALKI}": ITALKI, "{CARS}": CARS, "{MAIL}": MAIL}.items():
+                 "{ITALKI}": ITALKI, "{CARS_BOX}": CARS_BOX, "{CARS}": CARS, "{MAIL}": MAIL,
+                 "{FLIGHTS}": FLIGHTS, "{ESIM}": ESIM, "{TRANSFER}": TRANSFER}.items():
         b = b.replace(k, v)
     _p["body"] = b
