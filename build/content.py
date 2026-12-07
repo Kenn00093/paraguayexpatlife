@@ -76,6 +76,7 @@ PAGES = [
 <h2 id="arrive">2. Arrive and get settled</h2>
 <p>Citizens of the US, Canada, Australia and New Zealand currently enter without a visa for up to 90 days under a waiver that runs until 13 August 2027; UK and most EU citizens are also visa-free for 90 days. See <a href="/start-here/entry-requirements/">entry requirements</a>. Keep the entry stamp or entry record, because the residency application asks for proof of entry.</p>
 <p>Until you have local cover, travel medical insurance such as {SAFETYWING} covers you on a scouting trip and the first months.</p>
+<p>Expect several long-haul flights in your first year? An annual <a href="https://airhelp.tpx.lu/Vkv6omGd" rel="sponsored nofollow noopener" target="_blank">AirHelp+ or TravelPass membership</a> pays set amounts for covered flight disruptions and lowers or removes AirHelp's fee on airline compensation claims. Most plans don't include medical cover, so keep your travel medical insurance too.</p>
 <h2 id="residency">3. Apply for temporary residency</h2>
 <p>Under Law 6984/2022, most foreigners start with temporary residency of up to two years, applied for in person at the DNM. In Paraguay you also need an Interpol certificate and a criminal record certificate for foreigners, both from the National Police.</p>
 <h2 id="cedula">4. Get your cédula</h2>
