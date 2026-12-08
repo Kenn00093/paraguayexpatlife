@@ -37,6 +37,8 @@ TRANSFER = (f'<p class="book">{tp("welcomepickups", "https://www.welcomepickups.
 
 WISE = f'<a href="https://wise.prf.hn/click/camref:1011l6uLWU" {AFF}>Wise</a>'
 SAFETYWING = f'<a href="https://safetywing.com/nomad-insurance?referenceID=26645558&utm_source=26645558&utm_medium=Ambassador" {AFF}>SafetyWing</a>'
+GENKI_TRAVELER = f'<a href="https://genki.world/products/traveler?with=panamaexpatlife" {AFF}>Genki Traveler</a>'
+GENKI_NATIVE = f'<a href="https://genki.world/products/native?with=panamaexpatlife" {AFF}>Genki Native</a>'
 ICI = f'<a href="https://www.internationalinsurance.com/quote/global-health-plans/?utm_medium=cpl&utm_source=paraguayexpatlife&a_bid=dedbdc12" {AFF}>International Citizens Insurance</a>'
 PREPLY = f'<a href="https://preply.sjv.io/c/8337838/1987575/24422" {AFF}>Preply</a>'
 ITALKI = f'<a href="https://www.italki.com/affshare?ref=af34599678" {AFF}>italki</a>'
@@ -106,7 +108,7 @@ PAGES = [
 <p>If you will keep a home address for banks and mail, a mail-scanning service such as {MAIL} gives you a US address and scans your post.</p>
 <h2 id="arrive">2. Arrive and get settled</h2>
 <p>Citizens of the US, Canada, Australia and New Zealand currently enter without a visa for up to 90 days under a waiver that runs until 13 August 2027; UK and most EU citizens are also visa-free for 90 days. See <a href="/start-here/entry-requirements/">entry requirements</a>. Keep the entry stamp or entry record, because the residency application asks for proof of entry. For flights, the airport and getting a local SIM, see <a href="/start-here/arriving-in-paraguay/">arriving in Paraguay</a>.</p>
-<p>Until you have local cover, travel medical insurance such as {SAFETYWING} covers you on a scouting trip and the first months.</p>
+<p>Until you have local cover, travel medical insurance such as {SAFETYWING} or {GENKI_TRAVELER} covers you on a scouting trip and the first months.</p>
 <p>Expect several long-haul flights in your first year? An annual <a href="https://airhelp.tpx.lu/Vkv6omGd" rel="sponsored nofollow noopener" target="_blank">AirHelp+ or TravelPass membership</a> pays set amounts for covered flight disruptions and lowers or removes AirHelp's fee on airline compensation claims. Most plans don't include medical cover, so keep your travel medical insurance too.</p>
 <h2 id="residency">3. Apply for temporary residency</h2>
 <p>Under Law 6984/2022, most foreigners start with temporary residency of up to two years, applied for in person at the DNM. In Paraguay you also need an Interpol certificate and a criminal record certificate for foreigners, both from the National Police.</p>
@@ -362,11 +364,11 @@ PAGES = [
 <h2 id="local">Local prepaid plans</h2>
 <p>Private prepaid medicine companies sell plans that cover care at their own or partner clinics, mostly in and around Asunción. Plans start from roughly US$30 to US$75 a month, and private consultations cost about US$20 to US$80 without insurance. Read the exclusions, waiting periods and age limits closely: local plans are cheap but can be thin for serious illness, and the best hospitals are in the capital.</p>
 <h2 id="international">International health insurance</h2>
-<p>An international policy covers you in Paraguay and abroad, including treatment in São Paulo or back home, which matters for complex care. It costs more and depends on your age and medical history. {ICI} compares international plans from several insurers and can quote for Paraguay.</p>
+<p>An international policy covers you in Paraguay and abroad, including treatment in São Paulo or back home, which matters for complex care. It costs more and depends on your age and medical history. {ICI} compares international plans from several insurers and can quote for Paraguay. If you are 55 or younger, {GENKI_NATIVE} is an international plan you can apply for online, even once you have arrived; it has no fixed end date and lets you use any doctor or hospital.</p>
 <h2 id="medicare">For Americans: Medicare</h2>
 <p>US Medicare does not pay for care in Paraguay. Some retirees keep Medicare for trips home and buy separate cover locally.</p>
 <h2 id="arrival">Your first months</h2>
-<p>Local plans often want your cédula before you can sign up. For a scouting trip and the months before your paperwork is done, travel medical insurance such as {SAFETYWING} fills the gap.</p>
+<p>Local plans often want your cédula before you can sign up. For a scouting trip and the months before your paperwork is done, travel medical insurance such as {SAFETYWING} or {GENKI_TRAVELER} fills the gap. Genki Traveler is a monthly subscription for people up to 69 and covers up to 12 months.</p>
 """,
 "faq": [
     ("Can foreigners use IPS in Paraguay?", "Only through employment, in practice. Self-employed people who enrol pay into retirement only and do not get IPS health cover until they retire."),
@@ -513,7 +515,7 @@ PAGES = [
 
 for _p in PAGES:
     b = _p["body"]
-    for k, v in {"{AFF}": AFF, "{WISE}": WISE, "{SAFETYWING}": SAFETYWING, "{ICI}": ICI, "{PREPLY}": PREPLY,
+    for k, v in {"{AFF}": AFF, "{WISE}": WISE, "{SAFETYWING}": SAFETYWING, "{ICI}": ICI, "{GENKI_TRAVELER}": GENKI_TRAVELER, "{GENKI_NATIVE}": GENKI_NATIVE, "{PREPLY}": PREPLY,
                  "{ITALKI}": ITALKI, "{CARS_BOX}": CARS_BOX, "{CARS}": CARS, "{MAIL}": MAIL,
                  "{FLIGHTS}": FLIGHTS, "{ESIM}": ESIM, "{TRANSFER}": TRANSFER}.items():
         b = b.replace(k, v)
