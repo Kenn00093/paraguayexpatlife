@@ -513,6 +513,9 @@ PAGES = [
 },
 ]
 
+from mail_vpn import add_mail_vpn  # noqa: E402
+PAGES = add_mail_vpn(PAGES)
+
 for _p in PAGES:
     b = _p["body"]
     for k, v in {"{AFF}": AFF, "{WISE}": WISE, "{SAFETYWING}": SAFETYWING, "{ICI}": ICI, "{GENKI_TRAVELER}": GENKI_TRAVELER, "{GENKI_NATIVE}": GENKI_NATIVE, "{PREPLY}": PREPLY,
