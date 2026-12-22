@@ -42,6 +42,7 @@ GENKI_NATIVE = f'<a href="https://genki.world/products/native?with=panamaexpatli
 ICI = f'<a href="https://www.internationalinsurance.com/quote/global-health-plans/?utm_medium=cpl&utm_source=paraguayexpatlife&a_bid=dedbdc12" {AFF}>International Citizens Insurance</a>'
 PREPLY = f'<a href="https://preply.sjv.io/c/8337838/1987575/24422" {AFF}>Preply</a>'
 ITALKI = f'<a href="https://www.italki.com/affshare?ref=af34599678" {AFF}>italki</a>'
+ROCKET = f'<a href="https://www.jdoqocy.com/click-101955743-12142566" {AFF}>Rocket Spanish</a>'
 CARS = f'<a href="https://www.discovercars.com/?a_aid=panamaexpatlife" {AFF}>Discover Cars</a>'
 CARS_BOX = (f'<p class="book"><a href="https://www.discovercars.com/?a_aid=panamaexpatlife" {AFF}>Compare car rental on Discover Cars</a> &middot; '
             f'{tp("qeeq", "https://www.qeeq.com/", "on QEEQ")} &middot; {tp("economybookings", "https://www.economybookings.com/", "on EconomyBookings")}</p>')
@@ -117,7 +118,7 @@ PAGES = [
 <h2 id="bank">5. Banking, health cover and a home</h2>
 <p>With a cédula you can open a <a href="/money/banking-and-money-transfers/">bank account</a>, sign longer leases and take out <a href="/healthcare/health-insurance/">local health insurance</a>. Most newcomers rent in Asunción first; see <a href="/where-to-live/best-places-to-live/">where to live</a>.</p>
 <h2 id="spanish">Learn some Spanish</h2>
-<p>Spanish and Guaraní are both official languages. Outside a few expat circles you will need Spanish for paperwork, landlords and doctors. Online tutors on {PREPLY} or {ITALKI} let you start before you arrive.</p>
+<p>Spanish and Guaraní are both official languages. Outside a few expat circles you will need Spanish for paperwork, landlords and doctors. Online tutors on {PREPLY} or {ITALKI} let you start before you arrive. To study on your own, {ROCKET} is a self-paced Latin American Spanish course you pay for once.</p>
 <p>Comparing Paraguay with Panama? Our sister site <a href="https://panamaexpatlife.com/" rel="noopener" target="_blank">Panama Expat Life</a> covers moving to Panama.</p>
 """,
 "faq": [
@@ -332,7 +333,7 @@ PAGES = [
 <h2 id="bills">Bills</h2>
 <p>Utilities for two people in an 85 m² flat run to about US$49 a month, and a mobile plan with 10 GB or more of data about US$17. Air conditioning in the long, hot summer is the bill that grows.</p>
 <h2 id="health">Health care</h2>
-<p>Budget for private health insurance, as most foreign residents cannot join the public IPS scheme for health cover. See <a href="/healthcare/health-insurance/">health insurance in Paraguay</a>.</p>
+<p>Budget for private health insurance, as most foreign residents cannot join the public IPS scheme for health cover. See <a href="/healthcare/health-insurance/">health insurance in Paraguay</a>. If you are 55 or younger, {GENKI_NATIVE} is an international plan to price alongside the local ones.</p>
 <h2 id="money">Moving money</h2>
 <p>If your income is abroad, the transfer fees and exchange rate you get add up over a year. {WISE} sends to Paraguayan bank accounts in guaraníes from many countries. See <a href="/money/banking-and-money-transfers/">banking and money transfers</a>.</p>
 """,
@@ -519,7 +520,7 @@ PAGES = add_mail_vpn(PAGES)
 for _p in PAGES:
     b = _p["body"]
     for k, v in {"{AFF}": AFF, "{WISE}": WISE, "{SAFETYWING}": SAFETYWING, "{ICI}": ICI, "{GENKI_TRAVELER}": GENKI_TRAVELER, "{GENKI_NATIVE}": GENKI_NATIVE, "{PREPLY}": PREPLY,
-                 "{ITALKI}": ITALKI, "{CARS_BOX}": CARS_BOX, "{CARS}": CARS, "{MAIL}": MAIL,
+                 "{ITALKI}": ITALKI, "{ROCKET}": ROCKET, "{CARS_BOX}": CARS_BOX, "{CARS}": CARS, "{MAIL}": MAIL,
                  "{FLIGHTS}": FLIGHTS, "{ESIM}": ESIM, "{TRANSFER}": TRANSFER}.items():
         b = b.replace(k, v)
     _p["body"] = b

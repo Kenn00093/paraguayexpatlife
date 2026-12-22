@@ -33,4 +33,7 @@ STAY = {path: _box(place, what) for path, place, what in [
     ("/where-to-live/asuncion/", "Asuncion, Paraguay", "places to stay in Asunción"),
     ("/where-to-live/encarnacion/", "Encarnacion, Paraguay", "places to stay in Encarnación"),
     ("/where-to-live/best-places-to-live/", "Paraguay", "places to stay in the towns on your shortlist"),
+    ('/start-here/moving-to-paraguay/', 'Asuncion, Paraguay', 'places to stay in Asunción for a scouting trip'),
+    ('/start-here/entry-requirements/', 'Asuncion, Paraguay', 'places to stay in Asunción'),
+    ('/where-to-live/', 'Paraguay', 'places to stay in the towns on your shortlist'),
 ]}
