@@ -2,30 +2,19 @@
 
 SITE_NAME = "Paraguay Expat Life"
 
-HOME_IMG_DATA = {"title": "Villa Morra skyline 082223.jpg", "license": "CC BY-SA 4.0", "artist": "Cmasi",
-                 "w": 1280, "h": 688, "alt": "The Villa Morra skyline in Asunción, Paraguay"}
+HOME_IMG_DATA = {"title": "Saltos del Monday.jpg", "license": "CC BY-SA 4.0", "artist": "Cverascuderi", "w": 1280, "h": 960, "alt": "Saltos del Monday, a broad waterfall surrounded by forest in eastern Paraguay"}
 
 HOME_TITLE = "Paraguay Expat Life: Residency, Cost of Living and Moving to Paraguay"
 HOME_DESC = ("A practical guide to moving to Paraguay: temporary and permanent residency under Law 6984/2022, the cédula, "
              "cost of living in Asunción, health insurance, banking and where to live, with every rule and fee checked and dated.")
 
 HOME_HTML = """
-<section class="hero">
-  <div class="wrap hero-inner">
-    <p class="kicker">Moving to Paraguay</p>
-    <h1>Paraguay, explained step by step</h1>
-    <p class="lead">Residency rules, the cédula, rents, health cover and banking, written for people from North America, Europe and beyond who are thinking of moving to Paraguay. Every rule and price is checked against official or named sources and dated.</p>
-    {figure}
-  </div>
-</section>
+{hero}
 <section class="wrap answer" aria-labelledby="quick-title">
   <h2 id="quick-title">Paraguay in one paragraph</h2>
   <p>Paraguay is a landlocked country between Argentina, Brazil and Bolivia, with Asunción as its capital. Most Western passport holders enter visa-free for 90 days. Since Law 6984/2022, foreigners usually start with temporary residency for up to two years and then convert to permanent residency, which is when proof of solvency is required. With residency you get a cédula, the ID card you need for a bank account. Living costs are among the lowest in South America, but most foreigners pay for private health care. Asunción, Encarnación and San Bernardino are where most expats settle.</p>
 </section>
-<section class="wrap" style="margin-top:44px;padding-bottom:56px" aria-labelledby="guides-title">
-  <h2 id="guides-title">Guides</h2>
-  <ul class="cards">{cards}</ul>
-</section>
+{groups}
 """
 
 HUBS = {
@@ -74,7 +63,7 @@ PRIVACY = """
 <h2 id="logs">Server logs</h2>
 <p>Our hosting provider, Cloudflare, may keep standard technical logs (such as IP addresses) for security and performance.</p>
 <h2 id="photos">Photos</h2>
-<p>Photos on our guides are freely licensed images from Wikimedia Commons, credited under each photo. They load from Wikimedia's servers, which may log standard technical data such as your IP address under the <a href="https://foundation.wikimedia.org/wiki/Policy:Privacy_policy" rel="noopener" target="_blank">Wikimedia privacy policy</a>.</p>
+<p>Photos on our guides are freely licensed images from Wikimedia Commons, credited under each photo and on our <a href="/photo-credits/">photo credits page</a>. They load from Wikimedia's servers, which may log standard technical data such as your IP address under the <a href="https://foundation.wikimedia.org/wiki/Policy:Privacy_policy" rel="noopener" target="_blank">Wikimedia privacy policy</a>.</p>
 <h2 id="links">Links to other sites</h2>
 <p>Partners and other external sites have their own privacy policies.</p>
 """
